@@ -1,10 +1,13 @@
 com\mycompany\sistemparkir\AreaParkir.class
+com\mycompany\sistemparkir\DashboardController$DataParkirGUI.class
 com\mycompany\sistemparkir\KendaraanRodaDua.class
 com\mycompany\sistemparkir\PemilikKendaraan.class
 com\mycompany\sistemparkir\TransaksiParkir.class
+com\mycompany\sistemparkir\DialogHelper.class
 com\mycompany\sistemparkir\KendaraanParkir.class
 com\mycompany\sistemparkir\Sistemparkir.class
 com\mycompany\sistemparkir\DapatAsuransi.class
+com\mycompany\sistemparkir\DashboardController.class
 com\mycompany\sistemparkir\LokasiGate.class
 module-info.class
 com\mycompany\sistemparkir\KendaraanRodaEmpat.class
