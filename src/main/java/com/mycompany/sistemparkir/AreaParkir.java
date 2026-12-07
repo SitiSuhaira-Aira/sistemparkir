@@ -61,11 +61,16 @@ public class AreaParkir implements Serializable {
             System.out.println("- ID: " + key + " | Nama: " + dataPemilik.get(key).getNama());
         }
     }
+    public String getNamaArea(){
+        return this.namaArea;
+    }
 
     public PemilikKendaraan getPemilik(String id) {
         return dataPemilik.get(id);
     }
-
+    public int getJumlahPemilik() {
+        return this.dataPemilik.size();
+    }
     public KendaraanParkir getKendaraanInt(int index) {
         return daftarKendaraan.get(index);
     }
@@ -73,14 +78,44 @@ public class AreaParkir implements Serializable {
     public int getJumlahKendaraan() {
         return daftarKendaraan.size();
     }
+    
+    
 
-    // --- FITUR SERIALIZATION (Membekukan Objek ke File Biner .dat) ---
+    public String getSemuaKendaraanTeks(){
+        if (daftarKendaraan.isEmpty()){
+            return "Belum ada kendaraan yang terdaftar di area parkir";
+        }
+        StringBuilder sb = new StringBuilder();
+        for (int i = 0; i < daftarKendaraan.size(); i++){
+             sb.append(i+1).append(".").append(daftarKendaraan.get(i).getInfoTeks()).append("\n");
+        }
+        return sb.toString();
+    }
+    
+    public String cariKendaraanLiveTeks(String kataKunci) {
+        if (kataKunci == null || kataKunci.trim().isEmpty()) {
+            return getSemuaKendaraanTeks();
+        }
+        StringBuilder sb = new StringBuilder();
+        int nomor = 1;
+        for (KendaraanParkir k : daftarKendaraan) {
+            if (k.getPlatNomor().toLowerCase().contains(kataKunci.trim().toLowerCase()) ||
+                k.getPemilik().toLowerCase().contains(kataKunci.trim().toLowerCase())) {
+                sb.append(nomor++).append(". ").append(k.getInfoTeks()).append("\n");
+            }
+        }
+        if (sb.length() == 0) {
+            return "Tidak ada kendaraan yang cocok dengan kata kunci: \"" + kataKunci + "\"";
+        }
+        return sb.toString();
+    }
+    
     public void simpanDataKeFile() {
         try {
             FileOutputStream fileKeluar = new FileOutputStream("data_parkir.dat");
             ObjectOutputStream mesinPembeku = new ObjectOutputStream(fileKeluar);
 
-            // Menyimpan ArrayList kendaraan dan HashMap pemilik sekaligus
+            
             mesinPembeku.writeObject(this.daftarKendaraan);
             mesinPembeku.writeObject(this.dataPemilik);
 
@@ -91,19 +126,19 @@ public class AreaParkir implements Serializable {
         }
     }
 
-    // --- FITUR DESERIALIZATION (Menghidupkan Objek Kembali dari File .dat) ---
+    
     @SuppressWarnings("unchecked")
     public void muatDataDariFile() {
         try {
             File cekFile = new File("data_parkir.dat");
             if (!cekFile.exists()) {
-                return; // Batalkan jika file belum ada
+                return;
             }
 
             FileInputStream fileMasuk = new FileInputStream(cekFile);
             ObjectInputStream mesinPembangkit = new ObjectInputStream(fileMasuk);
 
-            // Merakit kembali byte menjadi struktur ArrayList dan HashMap
+            
             this.daftarKendaraan = (ArrayList<KendaraanParkir>) mesinPembangkit.readObject();
             this.dataPemilik = (HashMap<String, PemilikKendaraan>) mesinPembangkit.readObject();
 
@@ -117,7 +152,7 @@ public class AreaParkir implements Serializable {
         }
     }
 
-    // --- FITUR MEMBACA FILE TEKS (File I/O Read Menggunakan Scanner) ---
+    
     public void bacaLogTransaksi() {
         System.out.println("\n--- Riwayat Log Transaksi Parkir (.txt) ---");
         try {

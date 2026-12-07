@@ -18,7 +18,12 @@ public class KendaraanRodaDua extends KendaraanParkir implements DapatVoucherCuc
         System.out.printf("[Motor]      Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Helm: %s%n", 
                 getPlatNomor(), getPemilik(), getJamMasuk(), statusHelm);
     }
-
+@   Override
+    public String getInfoTeks() {
+        String statusHelm = this.helmStandar ? "SNI" : "Tidak SNI";
+        return String.format("[Motor] Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Helm: %s", 
+                getPlatNomor(), getPemilik(), getJamMasuk(), statusHelm);
+    }
     @Override
     public void hitungTarif(int jamKeluar) {
         int durasi = jamKeluar - getJamMasuk();

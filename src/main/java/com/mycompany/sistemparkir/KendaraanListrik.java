@@ -20,7 +20,11 @@ public class KendaraanListrik extends KendaraanParkir implements DapatAsuransi {
         System.out.printf("[EV/Listrik] Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Baterai: %d kWh%n", 
                 getPlatNomor(), getPemilik(), getJamMasuk(), this.kapasitasBateraiKWH);
     }
-
+    @Override
+    public String getInfoTeks() {
+    return String.format("[EV]    Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Baterai: %d kWh", 
+            getPlatNomor(), getPemilik(), getJamMasuk(), this.getKapasitasBateraiKWH());
+    }
     @Override
     public void hitungTarif(int jamKeluar) {
         int durasi = jamKeluar - getJamMasuk();

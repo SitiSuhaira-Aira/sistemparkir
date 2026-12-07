@@ -1,0 +1,4 @@
+--patch-module
+com.mycompany.sistemparkir=_
+--add-reads
+com.mycompany.sistemparkir=ALL-UNNAMED

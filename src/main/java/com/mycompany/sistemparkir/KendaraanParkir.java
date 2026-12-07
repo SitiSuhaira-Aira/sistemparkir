@@ -48,6 +48,8 @@ public abstract class KendaraanParkir implements Serializable {
     public void tampilkanInfo() {
         System.out.printf("Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00%n", this.platNomor, this.pemilik, this.jamMasuk);
     }
+    
+    public abstract String getInfoTeks();
 
     public void hitungTarif(int jamKeluar) {
         int durasi = jamKeluar - this.jamMasuk;

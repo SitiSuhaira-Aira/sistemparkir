@@ -20,7 +20,11 @@ public class KendaraanRodaEmpat extends KendaraanParkir implements DapatAsuransi
         System.out.printf("[Mobil]      Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Jenis: %s%n", 
                 getPlatNomor(), getPemilik(), getJamMasuk(), this.jenisMobil);
     }
-
+    @Override
+    public String getInfoTeks() {
+    return String.format("[Mobil] Plat: %-10s | Pemilik: %-15s | Masuk: %02d:00 | Jenis: %s", 
+            getPlatNomor(), getPemilik(), getJamMasuk(), this.getJenisMobil());
+    }
     @Override
     public void hitungTarif(int jamKeluar) {
         int durasi = jamKeluar - getJamMasuk();
