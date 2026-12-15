@@ -1,28 +1,32 @@
+Struktur Proyek (MVC)
 sistemparkir/
+├── pom.xml
 ├── README.md
 └── src/
     ├── main/
-    │   ├── java/com/mycompany/sistemparkir/
-    │   │   ├── Launcher.java                  (Jika memakai launcher terpisah)
-    │   │   ├── Sistemparkir.java              (Bootstrapper & Wiring Dependency Injection)
-    │   │   ├── model/                         (100% BEBAS import javafx.*)
-    │   │   │   ├── AreaParkir.java
-    │   │   │   ├── DapatAsuransi.java
-    │   │   │   ├── DapatVoucher.java
-    │   │   │   ├── Kendaraan.java
-    │   │   │   ├── KendaraanTidakDitemukanException.java
-    │   │   │   ├── Mobil.java
-    │   │   │   ├── Motor.java
-    │   │   │   ├── Truk.java                  (Jika ada)
-    │   │   │   └── TransaksiParkir.java       (Layanan log transaksi .txt)
-    │   │   ├── view/
-    │   │   │   └── DialogHelper.java          (Komponen UI Alert & Dialog)
-    │   │   └── controller/
-    │   │       ├── DashboardController.java   (Pengendali Dashboard)
-    │   │       └── LoginController.java       (Pengendali Login)
-    │   └── resources/fxml/
-    │       ├── DashboardParkir.fxml           (View Dashboard)
-    │       └── LoginView.fxml                 (View Login)
+    │   ├── java/
+    │   │   ├── module-info.java
+    │   │   └── com/mycompany/sistemparkir/
+    │   │       ├── Sistemparkir.java                      (Entry point, FXMLLoader & Dependency Injection)
+    │   │       ├── model/                                 (Domain, aturan bisnis & File I/O)
+    │   │       │   ├── AreaParkir.java
+    │   │       │   ├── DapatAsuransi.java
+    │   │       │   ├── DapatVoucherCuci.java
+    │   │       │   ├── KendaraanListrik.java
+    │   │       │   ├── KendaraanParkir.java
+    │   │       │   ├── KendaraanRodaDua.java
+    │   │       │   ├── KendaraanRodaEmpat.java
+    │   │       │   ├── KendaraanTidakDitemukanException.java
+    │   │       │   ├── LokasiGate.java
+    │   │       │   ├── PemilikKendaraan.java
+    │   │       │   └── TransaksiParkir.java
+    │   │       ├── view/
+    │   │       │   └── DialogHelper.java                  (Komponen Alert & Dialog)
+    │   │       └── controller/
+    │   │           └── DashboardController.java           (Pengendali alur UI & interaksi)
+    │   └── resources/
+    │       └── fxml/
+    │           └── DashboardParkir.fxml                   (Layout antarmuka Dashboard)
     └── test/
         └── java/com/mycompany/sistemparkir/test/
-            └── ModelTest.java                 (Unit & Integration Test tanpa GUI)
+            └── ModelTest.java                         (Pengujian lapisan Model)
