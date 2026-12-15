@@ -1,0 +1,201 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<BorderPane prefWidth="940" prefHeight="640"
+            xmlns="http://javafx.com/javafx/21"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.mycompany.sistemparkir.controller.DashboardController">
+
+    <!-- Definisi ToggleGroup untuk RadioButton -->
+    <fx:define>
+        <ToggleGroup fx:id="tgJenisKendaraan"/>
+    </fx:define>
+
+    <!-- ZONA TOP: Header -->
+    <top>
+        <HBox spacing="12" alignment="CENTER_LEFT" style="-fx-background-color: #1e3a8a;">
+            <padding>
+                <Insets top="12" right="20" bottom="12" left="20"/>
+            </padding>
+            <Label fx:id="lblJudulArea" text="SISTEM PARKIR KAMPUS UNILA"
+                   style="-fx-text-fill: white; -fx-font-size: 16px; -fx-font-weight: bold;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblPetugasAktif" text="Petugas: -"
+                   style="-fx-text-fill: #e2e8f0; -fx-font-size: 13px;"/>
+            <Button fx:id="btnUbahNamaArea" text="Ubah Nama Area"
+                    onAction="#handleUbahNamaArea"
+                    style="-fx-background-color: #0284c7; -fx-text-fill: white;"/>
+            <Button fx:id="btnSimpanData" text="Simpan Data"
+                    onAction="#handleSimpanData"
+                    style="-fx-background-color: #16a34a; -fx-text-fill: white; -fx-font-weight: bold;"/>
+            <Button fx:id="btnLogout" text="Logout"
+                    onAction="#handleLogout"
+                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+        </HBox>
+    </top>
+
+    <!-- ZONA CENTER: TabPane -->
+    <center>
+        <TabPane tabClosingPolicy="UNAVAILABLE">
+            
+         
+            <Tab text="Manajemen Parkir Kendaraan">
+                <HBox spacing="20">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+
+                    <!-- Kolom Kiri: Form Input (FXML) -->
+                    <ScrollPane fitToWidth="true" prefWidth="420" style="-fx-background-color: transparent;">
+                        <VBox spacing="8">
+                            <padding>
+                                <Insets top="5" right="10" bottom="5" left="5"/>
+                            </padding>
+                            <Label text="Form Kendaraan Masuk (FXML)"
+                                   style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+                            <!-- 1. RadioButton + ToggleGroup -->
+                            <Label text="Jenis Kendaraan:"/>
+                            <HBox spacing="15">
+                                <RadioButton fx:id="rbMotor" text="Motor" selected="true"
+                                             toggleGroup="$tgJenisKendaraan" onAction="#handlePilihJenis"/>
+                                <RadioButton fx:id="rbMobil" text="Mobil"
+                                             toggleGroup="$tgJenisKendaraan" onAction="#handlePilihJenis"/>
+                            </HBox>
+
+                            <!-- GridPane Form Input -->
+                            <GridPane hgap="10" vgap="4">
+                                <!-- 2. TextField Plat Nomor (Regex) -->
+                                <Label text="Plat Nomor:" GridPane.columnIndex="0" GridPane.rowIndex="0"/>
+                                <TextField fx:id="tfPlat" promptText="Contoh: BE 1234 AB"
+                                           onKeyPressed="#handleKeyFormParkir"
+                                           prefWidth="230" GridPane.columnIndex="1" GridPane.rowIndex="0"/>
+                                <Label fx:id="lblErrorPlat" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="1"/>
+
+                                <!-- TextField Nama Pemilik -->
+                                <Label text="Nama Pemilik:" GridPane.columnIndex="0" GridPane.rowIndex="2"/>
+                                <TextField fx:id="tfPemilik" promptText="Minimal 3 huruf..."
+                                           GridPane.columnIndex="1" GridPane.rowIndex="2"/>
+                                <Label fx:id="lblErrorPemilik" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="3"/>
+
+                                <!-- TextField NPM / ID Pemilik (Regex 10 Digit) -->
+                                <Label text="NPM / ID:" GridPane.columnIndex="0" GridPane.rowIndex="4"/>
+                                <TextField fx:id="tfNpm" promptText="10 digit angka (Contoh: 2417051040)"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="4"/>
+                                <Label fx:id="lblErrorNpm" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="5"/>
+
+                                <!-- 3. ComboBox Zona Parkir -->
+                                <Label text="Zona Parkir:" GridPane.columnIndex="0" GridPane.rowIndex="6"/>
+                                <ComboBox fx:id="cbZona" promptText="Pilih Zona Parkir"
+                                          prefWidth="230" GridPane.columnIndex="1" GridPane.rowIndex="6"/>
+                                <Label fx:id="lblErrorZona" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="7"/>
+
+                                <!-- 4. DatePicker Tanggal Masuk -->
+                                <Label text="Tanggal Masuk:" GridPane.columnIndex="0" GridPane.rowIndex="8"/>
+                                <DatePicker fx:id="dpTanggalMasuk" prefWidth="230"
+                                            GridPane.columnIndex="1" GridPane.rowIndex="8"/>
+                                <Label fx:id="lblErrorTanggal" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="9"/>
+
+                                <!-- TextField Kapasitas CC / Jumlah Pintu (NumberFormatException Test) -->
+                                <Label fx:id="lblAtributKhusus" text="Kapasitas CC:" GridPane.columnIndex="0" GridPane.rowIndex="10"/>
+                                <TextField fx:id="tfAtributKhusus" promptText="Angka bulat (Contoh: 150)"
+                                           onKeyPressed="#handleKeyFormParkir"
+                                           GridPane.columnIndex="1" GridPane.rowIndex="10"/>
+                                <Label fx:id="lblErrorKhusus" text=""
+                                       style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"
+                                       GridPane.columnIndex="1" GridPane.rowIndex="11"/>
+                            </GridPane>
+
+                            <!-- 5. TextArea Catatan -->
+                            <Label text="Catatan Kondisi Kendaraan (Opsional):"/>
+                            <TextArea fx:id="taCatatan" promptText="Contoh: Helm dititipkan di pos, kaca spion lengkap..."
+                                      prefRowCount="2" wrapText="true"/>
+
+                            <!-- 6. CheckBox Persetujuan -->
+                            <CheckBox fx:id="chkSetuju" text="Pemilik menyetujui aturan keamanan parkir kampus"/>
+                            <Label fx:id="lblErrorSetuju" text=""
+                                   style="-fx-text-fill: #dc2626; -fx-font-size: 11px;"/>
+
+                            <!-- Tombol Aksi Form (1 Handler dengan event.getSource()) -->
+                            <HBox spacing="10">
+                                <Button fx:id="btnCatatMasuk" text="Catat Masuk"
+                                        onAction="#handleAksiFormParkir"
+                                        style="-fx-background-color: #2563eb; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                                <Button fx:id="btnResetForm" text="Reset Form"
+                                        onAction="#handleAksiFormParkir"
+                                        style="-fx-background-color: #e2e8f0; -fx-text-fill: #1e293b;"/>
+                            </HBox>
+                        </VBox>
+                    </ScrollPane>
+
+                    <!-- Kolom Kanan: Live Search, ListView (MouseEvent), dan Dialog Aksi -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS">
+                        <Label text="Daftar Kendaraan Terparkir (Klik Ganda = Detail | Klik Kanan = Info Koordinat)"
+                               style="-fx-font-size: 13px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+
+                        <HBox spacing="8" alignment="CENTER_LEFT">
+                            <TextField fx:id="tfCariPlat" promptText="Live Search ketik plat nomor / nama pemilik..."
+                                       onKeyReleased="#handleLiveSearch" HBox.hgrow="ALWAYS"/>
+                            <Button fx:id="btnCariDialog" text="Cari Cepat (Dialog)"
+                                    onAction="#handleCariDialog"/>
+                        </HBox>
+
+                        <ListView fx:id="lvKendaraan" onMouseClicked="#handleKlikDaftarKendaraan"
+                                  VBox.vgrow="ALWAYS"/>
+
+                        <HBox spacing="10">
+                            <Button fx:id="btnUbahZona" text="Pindah Zona (ChoiceDialog)"
+                                    onAction="#handleUbahZona"
+                                    style="-fx-background-color: #f59e0b; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                            <Button fx:id="btnKendaraanKeluar" text="Proses Keluar (Konfirmasi)"
+                                    onAction="#handleKendaraanKeluar"
+                                    style="-fx-background-color: #dc2626; -fx-text-fill: white; -fx-font-weight: bold;"/>
+                        </HBox>
+                    </VBox>
+                </HBox>
+            </Tab>
+
+            <!-- TAB 2: RIWAYAT / LOG AKTIVITAS -->
+            <Tab text="Log Aktivitas Parkir">
+                <VBox spacing="10">
+                    <padding>
+                        <Insets top="15" right="15" bottom="15" left="15"/>
+                    </padding>
+                    <Label text="Catatan Riwayat Kendaraan Masuk &amp; Keluar"
+                           style="-fx-font-size: 14px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+                    <TextArea fx:id="taLogParkir" editable="false" VBox.vgrow="ALWAYS"
+                              style="-fx-font-family: 'Monospaced'; -fx-font-size: 12px;"/>
+                </VBox>
+            </Tab>
+
+        </TabPane>
+    </center>
+
+    <!-- ZONA BOTTOM: Status Bar -->
+    <bottom>
+        <HBox spacing="15" alignment="CENTER_LEFT"
+              style="-fx-background-color: #f1f5f9; -fx-border-color: #cbd5e1; -fx-border-width: 1 0 0 0;">
+            <padding>
+                <Insets top="8" right="15" bottom="8" left="15"/>
+            </padding>
+            <Label fx:id="lblStatusBar" text="Sistem siap digunakan."
+                   style="-fx-font-size: 12px; -fx-text-fill: #334155;"/>
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label fx:id="lblStatistik" text="Total Terparkir: 0 | Total Pemilik: 0"
+                   style="-fx-font-size: 12px; -fx-font-weight: bold; -fx-text-fill: #1e3a8a;"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

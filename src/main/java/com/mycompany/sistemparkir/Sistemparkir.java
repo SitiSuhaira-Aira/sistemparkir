@@ -1,5 +1,9 @@
 package com.mycompany.sistemparkir;
 
+import com.mycompany.sistemparkir.model.AreaParkir;
+import com.mycompany.sistemparkir.model.KendaraanRodaEmpat;
+import com.mycompany.sistemparkir.model.KendaraanRodaDua;
+import com.mycompany.sistemparkir.model.KendaraanListrik;
 import javafx.application.Application;
 import javafx.geometry.Insets;
 import javafx.geometry.Pos;
